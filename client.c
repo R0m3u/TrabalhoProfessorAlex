@@ -1,10 +1,3 @@
-// ========================= client.c =========================
-
-/*
-Cliente SDL2 que conecta ao servidor, envia inputs e desenha o GameState.
-Uso: ./client <server_ip>
-*/
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -42,7 +35,7 @@ typedef struct {
 int sockfd = -1;
 int local_player_id = 0; // assigned by server
 
-lsGameStatePacket current_state;
+GameStatePacket current_state;
 pthread_mutex_t state_mutex = PTHREAD_MUTEX_INITIALIZER;
 
 volatile int running = 1;
@@ -157,35 +150,3 @@ int main(int argc, char **argv) {
     pthread_join(netthread, NULL);
     return 0;
 }
-
-
-// ========================= Makefile =========================
-
-// ========================= README.md =========================
-
-/*
-Fighting Game - Cliente/Servidor (C + SDL2)
-
-Resumo:
- - Servidor autoritativo aceita até 2 players.
- - Clientes conectam, recebem um id (1 ou 2) e enviam inputs.
- - Servidor executa a lógica a 60Hz e transmite o estado para ambos.
-
-Compilação (Ubuntu/Debian):
- sudo apt update && sudo apt install build-essential libsdl2-dev
- make
-
-Execução:
- 1) ./server
- 2) ./client 127.0.0.1  (abra duas janelas clientes para testar)
-
-Controles (cliente):
- - A / D : mover
- - W : pular
- - J : soco
- - K : chute
- - S : block
-
-Observações:
- - Este é um exemplo educacional. Em produção, considere UDP com pacotes reconstrutíveis, compressão, autenticação, tratamento de perda de pacotes, rollback para jogos de luta, e proteção contra exploits.
-*/

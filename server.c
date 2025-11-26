@@ -1,36 +1,3 @@
-/*
-Project: Fighting Game - Cliente/Servidor em C (SDL2)
-Arquitetura: servidor autoritativo (aceita 2 clientes), clientes SDL2 que enviam inputs e desenham estado.
-Requisitos: Linux, gcc, pthreads, libsdl2-dev
-
-Arquivos incluídos neste documento:
- - server.c   : servidor autoritativo
- - client.c   : cliente SDL2 (render + inputs)
- - Makefile
- - README.md
-
-Compilar:
- make
-
-Executar:
- 1) ./server
- 2) ./client 127.0.0.1    (janela do jogador 1)
- 3) ./client 127.0.0.1    (janela do jogador 2)
-
-Controles (cliente):
- - A / D  => mover esquerda/direita
- - W     => pular (jump)
- - J     => soco (punch)
- - K     => chute (kick)
- - S     => block
-
-Notas:
- - Implementação didática: protocolo binário simples, servidor roda tick a 60Hz.
- - Este código é um ponto de partida. Produção exigiria tratamento de erros, segurança e otimizações.
-*/
-
-// ========================= server.c =========================
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -228,5 +195,3 @@ int main(int argc, char **argv) {
     close(listen_fd);
     return 0;
 }
-
-
